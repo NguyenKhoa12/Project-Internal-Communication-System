@@ -122,71 +122,38 @@ function downloadCsv(fileName, lines) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-const CSV_COLUMNS = 12;
-const CSV_LEFT = 0;
-const CSV_CENTER = 4;
-const CSV_RIGHT = 7;
-const CSV_RULE = '————————————';
-
-function csvLine(cells) {
-  const row = Array(CSV_COLUMNS).fill('');
-  Object.entries(cells).forEach(([col, text]) => {
-    if (text) row[col] = csvCell(text);
-  });
-  return row.join(',');
+function csvRow(...cells) {
+  return cells.map(csvCell).join(',');
 }
 
-function officialDate(t, isoDate) {
-  const [y, m, d] = isoDate.split('-');
-  return t('calls.csv.dateLine', { d, m, y });
+function exportTime() {
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${formatDate(todayIso())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
 }
 
-function csvRange(t, fromDate, toDate) {
-  if (fromDate && toDate) return t('calls.csv.range', { from: formatDate(fromDate), to: formatDate(toDate) });
-  if (fromDate) return t('calls.csv.rangeFrom', { from: formatDate(fromDate) });
-  if (toDate) return t('calls.csv.rangeTo', { to: formatDate(toDate) });
-  return t('calls.csv.rangeUntil', { date: formatDate(todayIso()) });
-}
-
-function csvHeading({ t, footer, filters }) {
-  const left = [footer.unit, footer.schoolName || t('brand.tagline')].filter(Boolean).map((s) => s.toUpperCase());
-  const right = [t('calls.csv.nation'), t('calls.csv.motto')];
-  const scope = [
-    filters.department !== 'all' && t('calls.csv.department', { name: getDepartmentName(filters.department) }),
-    filters.type !== 'all' && t('calls.csv.callType', { name: typeLabel(filters.type) }),
-    filters.query && t('calls.csv.keyword', { text: filters.query }),
-  ].filter(Boolean);
-  return [
-    ...right.map((text, i) => csvLine({ [CSV_LEFT]: left[i], [CSV_RIGHT]: text })),
-    csvLine({ [CSV_LEFT]: CSV_RULE, [CSV_RIGHT]: CSV_RULE }),
-    csvLine({ [CSV_RIGHT]: officialDate(t, todayIso()) }),
-    '',
-    csvLine({ [CSV_CENTER]: t('calls.csv.title') }),
-    csvLine({ [CSV_CENTER]: csvRange(t, filters.fromDate, filters.toDate) }),
-    ...scope.map((text) => csvLine({ [CSV_LEFT]: text })),
-    '',
-  ];
-}
-
-function csvClosing({ t, calls, signer }) {
+function csvInfo({ t, calls, footer, filters, signer }) {
+  const all = t('calls.csv.all');
   const count = (type) => calls.filter((c) => c.type === type).length;
   return [
+    csvRow(t('calls.csv.infoSection')),
+    csvRow(t('calls.csv.report'), t('calls.title')),
+    ...(footer.schoolName ? [csvRow(t('calls.csv.school'), footer.schoolName)] : []),
+    csvRow(t('calls.csv.exportedAt'), exportTime()),
+    csvRow(t('calls.csv.exportedBy'), signer),
+    csvRow(t('calls.fromDate'), filters.fromDate ? formatDate(filters.fromDate) : all),
+    csvRow(t('calls.toDate'), filters.toDate ? formatDate(filters.toDate) : all),
+    csvRow(t('calls.csv.department'), filters.department === 'all' ? all : getDepartmentName(filters.department)),
+    csvRow(t('calls.type'), filters.type === 'all' ? all : typeLabel(filters.type)),
+    csvRow(t('calls.csv.keyword'), filters.query || t('calls.csv.none')),
     '',
-    csvLine({
-      [CSV_LEFT]: t('calls.csv.total', {
-        count: calls.length,
-        answered: count('Đã trả lời'),
-        missed: count('Nhỡ'),
-        failed: count('Thất bại'),
-      }),
-    }),
+    csvRow(t('calls.csv.summarySection')),
+    csvRow(t('calls.csv.total'), calls.length),
+    csvRow(typeLabel('Đã trả lời'), count('Đã trả lời')),
+    csvRow(typeLabel('Nhỡ'), count('Nhỡ')),
+    csvRow(typeLabel('Thất bại'), count('Thất bại')),
     '',
-    csvLine({ 1: t('calls.csv.preparer'), [CSV_RIGHT + 1]: t('calls.csv.head') }),
-    csvLine({ 1: t('calls.csv.sign'), [CSV_RIGHT + 1]: t('calls.csv.signSeal') }),
-    '',
-    '',
-    '',
-    csvLine({ 1: signer }),
+    csvRow(t('calls.csv.detailSection')),
   ];
 }
 
@@ -225,7 +192,7 @@ function buildCallCsv({ t, calls, staff, footer, filters, signer }) {
       csvCell(c.reason ? failedReasonText(t, c.reason) : ''),
     ].join(',');
   });
-  return [...csvHeading({ t, footer, filters }), header.join(','), ...rows, ...csvClosing({ t, calls, signer })];
+  return [...csvInfo({ t, calls, footer, filters, signer }), header.join(','), ...rows];
 }
 
 function CallsPage() {

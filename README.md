@@ -23,7 +23,7 @@ The full installation guide for the API server, FreePBX and Jitsi, and the API r
 | Timetable | `/schedule` | Timeline split into three 8-hour parts of the day, with your own or everyone's assignments |
 | Assignments | `/assignments` | Assignments by date and time for one or more staff, week by week |
 | Dialer | `/dialer` | Keypad, contacts, recent calls; calls to extensions or outside numbers (only switchboard operators call outside) |
-| Call history | `/calls` | Call detail records (CDR) read from FreePBX by the API, plus failed calls; CSV export |
+| Call history | `/calls` | Call detail records (CDR) read from FreePBX by the API, plus failed calls; CSV export in three blocks: details (report, school name from the footer settings, export time, exported by, date range and active filters), summary (total calls and counts by result) and the call table |
 | Voicemail | `/voicemail` | Messages callers left on FreePBX and call recordings made in the browser |
 | Call statistics | `/call-stats` | Charts by day, hour and call result (`calls.view_all`) |
 | Messages | `/chat` | One-to-one and group chat, images, files, voice messages, reactions, pins, forwarding, recall |
@@ -132,7 +132,7 @@ Hệ thống tổng đài nội bộ cho trường học, gồm trang web chạy
 | Thời khóa biểu | `/schedule` | Dòng thời gian chia ba buổi 8 giờ (Sáng 5:00–13:00, Trưa 13:00–21:00, Tối 21:00–5:00), hiện cả phân công của mình hoặc của mọi người |
 | Bảng phân công | `/assignments` | Phân công theo ngày giờ cho một hoặc nhiều nhân viên, xem theo tuần; người được giao nhận thông báo trên chuông |
 | Tổng đài | `/dialer` | Bàn phím quay số, danh bạ, cuộc gọi gần đây; gọi máy nhánh hoặc số ngoài (chỉ Tổng đài viên gọi ra ngoài) |
-| Danh sách cuộc gọi | `/calls` | Lịch sử cuộc gọi (CDR) do API lấy từ FreePBX, kèm cuộc gọi thất bại; xuất CSV |
+| Danh sách cuộc gọi | `/calls` | Lịch sử cuộc gọi (CDR) do API lấy từ FreePBX, kèm cuộc gọi thất bại; xuất CSV chia ba phần: Thông tin (báo cáo, đơn vị lấy từ tên trường ở phần chân trang trong Cài đặt, thời điểm xuất, người xuất, khoảng ngày và bộ lọc đang chọn), Tổng hợp (tổng số cuộc gọi và số cuộc theo từng kết quả) và Chi tiết cuộc gọi |
 | Hộp thư thoại | `/voicemail` | Lời nhắn người gọi để lại trên FreePBX và bản ghi âm cuộc gọi tự ghi trên web |
 | Thống kê cuộc gọi | `/call-stats` | Biểu đồ theo ngày, theo giờ, theo kết quả cuộc gọi (`calls.view_all`) |
 | Nhắn tin | `/chat` | Chat 1-1 và nhóm, gửi ảnh, tệp, tin nhắn thoại, thả cảm xúc, ghim, chuyển tiếp, thu hồi; nhóm theo phòng ban |
