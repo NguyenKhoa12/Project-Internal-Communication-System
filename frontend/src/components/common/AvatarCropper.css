@@ -1,0 +1,287 @@
+/* ===== Khung chỉnh ảnh đại diện ===== */
+.crop-overlay {
+  z-index: 260;
+}
+
+.modal-box.crop-box {
+  width: 480px;
+  padding: 20px 24px 24px;
+}
+
+.crop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-box .crop-head h3 {
+  margin: 0;
+}
+
+.crop-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.crop-close:hover {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+.crop-hint {
+  margin: 4px 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.crop-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.crop-stage {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: repeating-conic-gradient(var(--surface-3) 0% 25%, var(--surface) 0% 50%) 50% / 20px 20px;
+  border: 1px solid var(--border);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  outline: none;
+}
+
+.crop-stage:focus-visible {
+  box-shadow: 0 0 0 3px var(--focus-ring);
+  border-color: var(--primary);
+}
+
+.crop-stage.dragging {
+  cursor: grabbing;
+}
+
+.crop-stage.loading {
+  cursor: progress;
+}
+
+.crop-image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.crop-mask {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 999px rgba(31, 27, 22, 0.55);
+  outline: 2px solid rgba(255, 255, 255, 0.9);
+  outline-offset: -1px;
+  pointer-events: none;
+}
+
+.crop-grid {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.15s;
+  background:
+    linear-gradient(
+      90deg,
+      transparent calc(33.33% - 0.5px),
+      rgba(255, 255, 255, 0.55) calc(33.33% - 0.5px),
+      rgba(255, 255, 255, 0.55) calc(33.33% + 0.5px),
+      transparent calc(33.33% + 0.5px),
+      transparent calc(66.66% - 0.5px),
+      rgba(255, 255, 255, 0.55) calc(66.66% - 0.5px),
+      rgba(255, 255, 255, 0.55) calc(66.66% + 0.5px),
+      transparent calc(66.66% + 0.5px)
+    ),
+    linear-gradient(
+      180deg,
+      transparent calc(33.33% - 0.5px),
+      rgba(255, 255, 255, 0.55) calc(33.33% - 0.5px),
+      rgba(255, 255, 255, 0.55) calc(33.33% + 0.5px),
+      transparent calc(33.33% + 0.5px),
+      transparent calc(66.66% - 0.5px),
+      rgba(255, 255, 255, 0.55) calc(66.66% - 0.5px),
+      rgba(255, 255, 255, 0.55) calc(66.66% + 0.5px),
+      transparent calc(66.66% + 0.5px)
+    );
+}
+
+.crop-stage.dragging .crop-grid {
+  opacity: 1;
+}
+
+.crop-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  margin: -16px 0 0 -16px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  animation: ui-spin 0.8s linear infinite;
+}
+
+.crop-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.crop-side-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.crop-previews {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.crop-preview {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--surface-3);
+  box-shadow:
+    0 0 0 3px var(--surface),
+    0 0 0 4px var(--border);
+}
+
+.crop-preview img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  pointer-events: none;
+}
+
+.crop-zoom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.modal-box .crop-zoom input[type='range'] {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.modal-box .crop-zoom input[type='range']:focus {
+  box-shadow: none;
+}
+
+.modal-box .crop-zoom input[type='range']:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.crop-zoom-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.crop-zoom-btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.crop-zoom-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.crop-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.crop-reset:hover:not(:disabled) {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+.crop-reset:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 560px) {
+  .modal-box.crop-box {
+    padding: 20px 16px 20px;
+  }
+
+  .crop-body {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .crop-side {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding-top: 0;
+  }
+
+  .crop-previews {
+    flex-direction: row;
+  }
+}

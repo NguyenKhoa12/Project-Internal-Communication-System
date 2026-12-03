@@ -1,0 +1,319 @@
+/* ===== Hiệu ứng tương tác dùng chung ===== */
+
+/* ===== Chuyển động mặc định cho mọi phần tử bấm được ===== */
+button,
+a,
+[role='tab'],
+input,
+select,
+textarea {
+  transition-property: background-color, border-color, color, box-shadow, transform, opacity;
+  transition-duration: var(--dur);
+  transition-timing-function: var(--ease-out);
+}
+
+/* ===== Vòng focus khi dùng bàn phím ===== */
+:where(button, a, [role='tab'], summary, [tabindex]:not([tabindex='-1'])):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ===== Thanh menu bên trái ===== */
+.sidebar-item {
+  transition:
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.sidebar-item .sidebar-icon {
+  transition:
+    transform var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
+}
+
+.sidebar-item:not(.active):hover {
+  background: var(--hover-tint);
+  color: var(--text);
+}
+
+.sidebar-item:not(.active):hover .sidebar-icon {
+  color: var(--text);
+}
+
+.sidebar-item.active:hover {
+  background: var(--sidebar-active-bg);
+}
+
+.sidebar-item:active {
+  transform: scale(0.98);
+}
+
+/* ===== Nút phụ ===== */
+.secondary-btn:hover:not(:disabled),
+.pwd-secondary:hover,
+.settings-btn:hover,
+.schedule-btn:not(.primary):hover,
+.home-meeting-btn:not(.primary):hover {
+  border-color: var(--hover-border);
+  box-shadow: var(--shadow-xs);
+}
+
+.primary-btn:active:not(:disabled),
+.secondary-btn:active:not(:disabled),
+.login-btn:active:not(:disabled),
+.conf-new-btn:active:not(:disabled),
+.conf-join-btn:active:not(:disabled),
+.schedule-btn:active,
+.home-meeting-btn:active,
+.settings-btn:active,
+.pwd-secondary:active,
+.call-transfer-btn:active:not(:disabled),
+.acc-danger-btn:active,
+.ms-danger-btn:active,
+.home-shortcut:active,
+.table-add-btn:active {
+  transform: scale(0.97);
+  box-shadow: none;
+}
+
+/* ===== Nút chỉ có icon ===== */
+.icon-btn:active,
+.acc-icon-btn:active:not(:disabled),
+.ms-icon-btn:active,
+.conf-icon-btn:active,
+.na-icon-btn:active,
+.dial-icon-btn:active,
+.pf-icon-btn:active,
+.support-close:active,
+.noti-toast-close:active,
+.news-reader-close:active,
+.schedule-new-close:active,
+.call-top-btn:active,
+.conf-top-btn:active,
+.login-tool-btn:active {
+  transform: scale(0.9);
+}
+
+.ms-conv-more:active,
+.login-password-toggle:active {
+  transform: translateY(-50%) scale(0.9);
+}
+
+.acc-icon-btn:not(.danger):hover:not(:disabled),
+.na-icon-btn:not(.danger):hover,
+.conf-icon-btn:not(.danger):hover {
+  background: var(--hover-tint);
+  color: var(--text);
+}
+
+/* ===== Thẻ ===== */
+.news-featured,
+.conf-room,
+.acc-role-card {
+  transition:
+    border-color var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .news-featured:hover,
+  .conf-room:not(.live):hover,
+  .acc-role-card:hover {
+    border-color: var(--hover-border);
+  }
+}
+
+.news-featured:active {
+  transform: scale(0.99);
+}
+
+/* ===== Danh sách ===== */
+.ms-conv,
+.noti-item,
+.settings-nav-item,
+.conf-people-item,
+.ms-pick-item,
+.acc-pending-item,
+.dial-row,
+.assign-person,
+.schedule-new-item,
+.call-transfer-person {
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.ms-conv:not(.active):hover,
+.noti-item:not(.unread):hover,
+.settings-nav-item:not(.active):hover,
+.conf-people-item:hover,
+.ms-pick-item:not(.checked):not(.static):hover,
+.acc-pending-item:hover,
+.dial-row:not(.selected):hover,
+.assign-person:not(.checked):hover,
+.schedule-new-item:hover,
+.call-transfer-person:hover:not(:disabled) {
+  background: var(--hover-tint);
+}
+
+.ms-conv:not(.active):active,
+.noti-item:active,
+.settings-nav-item:not(.active):active,
+.dial-row:not(.selected):active {
+  background: var(--press-tint);
+}
+
+.ms-conv.active:hover {
+  background: var(--press-tint);
+}
+
+/* ===== Menu thả xuống / menu ngữ cảnh ===== */
+.ms-msg-menu button:hover,
+.ms-conv-menu button:hover,
+.ms-member-menu button:hover,
+.avatar-dropdown button:not(.logout-btn):hover,
+.avatar-dropdown a:hover {
+  background: var(--hover-tint);
+}
+
+/* ===== Bảng dữ liệu ===== */
+.data-table tbody td {
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.data-table tbody tr:hover td {
+  background: var(--hover-tint);
+}
+
+.data-table tbody tr:hover td.empty-row {
+  background: transparent;
+}
+
+@media (hover: hover) {
+  .data-table tbody tr .acc-actions,
+  .data-table tbody tr .row-actions:not(.confirming) {
+    opacity: 0.6;
+    transition: opacity var(--dur) var(--ease-out);
+  }
+
+  .data-table tbody tr:hover .acc-actions,
+  .data-table tbody tr .acc-actions:focus-within,
+  .data-table tbody tr .acc-actions.menu-open,
+  .data-table tbody tr:hover .row-actions,
+  .data-table tbody tr .row-actions:focus-within {
+    opacity: 1;
+  }
+}
+
+/* ===== Tab và chip lọc ===== */
+.acc-tab:not(.active):hover,
+.noti-tab:not(.active):hover,
+.conf-week-day:not(.selected):hover,
+.ms-filter:not(.active):hover,
+.news-chip:not(.active):hover,
+.voicemail-tab:not(.active):hover,
+.schedule-view-tab:not(.active):hover,
+.dial-topbar-tab:not(.active):hover,
+.settings-segmented button:not(.active):hover {
+  background: var(--hover-tint);
+  color: var(--text);
+}
+
+.na-chip:not(.active):hover {
+  border-color: var(--hover-border);
+  background: var(--hover-tint);
+}
+
+.acc-tab:active,
+.noti-tab:active,
+.conf-week-day:active,
+.ms-filter:active,
+.news-chip:active,
+.na-chip:active,
+.voicemail-tab:active,
+.schedule-view-tab:active,
+.dial-topbar-tab:active,
+.settings-segmented button:active {
+  transform: scale(0.97);
+}
+
+/* ===== Liên kết dạng chữ ===== */
+.link-btn:hover,
+.acc-link-btn:hover,
+.noti-manage-link:hover,
+.site-footer a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* ===== Ô nhập liệu ===== */
+input:not([type='checkbox']):not([type='radio']):not([type='range']):not(:disabled):not(:focus):hover,
+select:not(:disabled):not(:focus):hover,
+textarea:not(:disabled):not(:focus):hover {
+  border-color: var(--hover-border);
+}
+
+/* ===== Phím số ===== */
+.dial-key:active {
+  transform: scale(0.94);
+  background: var(--press-tint);
+}
+
+/* ===== Nút tròn nổi ===== */
+.support-fab:active,
+.dial-call:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* ===== Giao diện tối ===== */
+:root[data-theme='dark']
+  :is(
+    .icon-btn,
+    .dial-icon-btn,
+    .pf-icon-btn,
+    .ms-conv-more,
+    .ms-msg-more,
+    .ms-info-section-header,
+    .ms-inline-btn:not(.active),
+    .ms-manage-btn,
+    .ms-member-menu button,
+    .ms-pinned-main,
+    .noti-footer,
+    .settings-row-toggle,
+    .timeline-grid-cell
+  ):hover {
+  background: var(--hover-tint);
+  color: var(--text);
+}
+
+:root[data-theme='dark'] :is(.secondary-btn, .schedule-btn:not(.primary)):hover:not(:disabled) {
+  background: linear-gradient(var(--hover-tint), var(--hover-tint)), var(--surface);
+  color: var(--text);
+}
+
+:root[data-theme='dark'] .sidebar-item:not(.active):hover,
+:root[data-theme='dark'] :is(.ms-conv, .settings-nav-item):not(.active):hover {
+  color: #fff;
+}
+
+/* ===== Giảm chuyển động theo cài đặt của hệ điều hành ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .news-featured:active,
+  .primary-btn:active,
+  .login-btn:active,
+  .support-fab:active,
+  .dial-call:active {
+    transform: none;
+  }
+}

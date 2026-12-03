@@ -1,0 +1,46 @@
+.pf-note {
+  font-size: 13px;
+  color: var(--warning-text);
+}
+
+.pf-modal {
+  width: 480px;
+}
+
+.pf-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.pf-modal .pf-modal-head h3 {
+  margin: 0;
+}
+
+.pf-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.pf-icon-btn:hover {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+.pf-error {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--danger-text);
+  background: var(--danger-soft);
+  padding: 8px 12px;
+  border-radius: 8px;
+}

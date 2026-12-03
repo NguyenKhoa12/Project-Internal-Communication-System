@@ -1,0 +1,144 @@
+/* ===== Chân trang ===== */
+.app-footer {
+  margin-left: var(--sidebar-w);
+}
+
+.app-footer.collapsed {
+  margin-left: var(--sidebar-w-collapsed);
+}
+
+.site-footer {
+  position: relative;
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  border-top: 1px solid var(--footer-border);
+  font-size: 14px;
+}
+
+.site-footer-inner {
+  display: grid;
+  grid-template-columns: minmax(280px, 1.6fr) repeat(auto-fit, minmax(200px, 1fr));
+  gap: 28px 40px;
+  padding: 36px 32px 28px;
+}
+
+.site-footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.site-footer-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.site-footer-logo {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  padding: 8px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.site-footer-unit {
+  font-size: 13px;
+  color: var(--footer-muted);
+}
+
+.site-footer-name {
+  margin-top: 4px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #fff;
+}
+
+.site-footer-setup {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--footer-link);
+}
+
+.site-footer-col h3 {
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.site-footer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.5;
+}
+
+.site-footer-list li > svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+  color: var(--footer-accent);
+}
+
+.site-footer strong {
+  color: #fff;
+  font-weight: 500;
+}
+
+.site-footer a {
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.site-footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.site-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 16px 96px 16px 32px;
+  border-top: 1px solid var(--footer-border);
+  font-size: 13px;
+  color: var(--footer-muted);
+}
+
+.site-footer-bottom strong {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 768px) {
+  .app-footer,
+  .app-footer.collapsed {
+    margin-left: 0;
+  }
+
+  .site-footer-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 28px 16px 20px;
+  }
+
+  .site-footer-bottom {
+    flex-direction: column;
+    padding: 16px 80px 16px 16px;
+  }
+}

@@ -1,0 +1,8 @@
+[Unit]
+Description=Bật WebRTC cho máy nhánh PJSIP và đưa tổng đài viên vào hàng đợi (school-pbx)
+
+[Service]
+Type=oneshot
+ExecStartPre=/bin/sleep 3
+ExecStart=-/usr/local/sbin/school-pbx-webrtc
+ExecStart=/usr/local/sbin/school-pbx-queue

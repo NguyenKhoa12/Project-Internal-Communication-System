@@ -1,0 +1,24 @@
+{
+  "name": "school-pbx-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "seed": "node src/scripts/seed.js",
+    "check-freepbx": "node src/scripts/checkFreepbx.js",
+    "prune-freepbx": "node src/scripts/pruneFreepbx.js",
+    "sync-freepbx-secrets": "node src/scripts/syncFreepbxSecrets.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.11.0",
+    "ws": "^8.22.0"
+  }
+}

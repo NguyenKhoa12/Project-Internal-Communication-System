@@ -1,0 +1,34 @@
+.ui-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #2a2622;
+  color: #fff;
+  font-size: 14px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+  z-index: 400;
+  animation: ui-toast-in 0.2s ease-out;
+  max-width: calc(100vw - 32px);
+}
+
+.ui-toast svg {
+  color: #9bd69d;
+  flex-shrink: 0;
+}
+
+@keyframes ui-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}

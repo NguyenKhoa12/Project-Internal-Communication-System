@@ -1,0 +1,355 @@
+.sidebar-backdrop,
+.sidebar-logout,
+.ms-back {
+  display: none;
+}
+
+@media (hover: none) {
+  .sidebar-logout {
+    display: flex;
+    margin-top: 8px;
+    color: var(--danger-text);
+  }
+
+  .sidebar-logout:hover {
+    background: var(--danger-soft);
+    color: var(--danger-text);
+  }
+}
+
+@media (max-width: 768px) {
+  /* ===== Khung trang ===== */
+  .app-layout {
+    min-height: 100dvh;
+  }
+
+  .app-content,
+  .app-content.collapsed {
+    margin-left: 0;
+    padding: 16px;
+    min-height: calc(100dvh - var(--topbar-h));
+  }
+
+  .app-content.full-bleed {
+    padding: 0;
+  }
+
+  .sidebar,
+  .sidebar.collapsed {
+    width: min(280px, 82vw);
+    z-index: 96;
+    transform: translateX(-100%);
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+
+  .app-layout.menu-open .sidebar {
+    transform: none;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar.collapsed .sidebar-label {
+    display: inline;
+  }
+
+  .sidebar.collapsed .sidebar-badge {
+    position: static;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    box-shadow: none;
+  }
+
+  .sidebar.collapsed .sidebar-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .sidebar.collapsed .sidebar-item {
+    justify-content: flex-start;
+    padding: 0 12px;
+  }
+
+  .sidebar-nav {
+    height: auto;
+    min-height: 100%;
+  }
+
+  .sidebar-item,
+  .sidebar.collapsed .sidebar-item {
+    flex: none;
+    min-height: 40px;
+  }
+
+  .sidebar-section-label,
+  .sidebar.collapsed .sidebar-section-label {
+    flex: none;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 4px 12px 6px;
+    font-size: 12px;
+    background: none;
+  }
+
+  .sidebar-section + .sidebar-section::before,
+  .sidebar.collapsed .sidebar-section + .sidebar-section::before {
+    flex: none;
+    height: 12px;
+    min-height: 0;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: var(--topbar-h) 0 0;
+    z-index: 95;
+    background: var(--overlay);
+  }
+
+  .sidebar-logout {
+    display: flex;
+    margin-top: 8px;
+    color: var(--danger-text);
+  }
+
+  .sidebar-logout:hover {
+    background: var(--danger-soft);
+    color: var(--danger-text);
+  }
+
+  /* ===== Thanh trên cùng ===== */
+  .topbar {
+    background: var(--topbar-bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar-brand,
+  .topbar.collapsed .topbar-brand {
+    width: auto;
+    padding: 0 2px 0 12px;
+    justify-content: flex-start;
+    background: transparent;
+    border-right: none;
+  }
+
+  .topbar-brand-text,
+  .topbar-toggle,
+  .topbar-divider {
+    display: none;
+  }
+
+  .topbar-main {
+    padding: 0 12px 0 4px;
+    background: transparent;
+    border-bottom: none;
+  }
+
+  .topbar-right {
+    gap: 4px;
+  }
+
+  .crumb-home,
+  .crumb-home + .crumb-sep,
+  .crumb-sub {
+    display: none;
+  }
+
+  .crumb-sep:has(+ .crumb-sub) {
+    display: none;
+  }
+
+  .crumb {
+    padding: 0 4px;
+  }
+
+  .crumb-link .crumb-text {
+    display: inline;
+  }
+
+  .noti-dropdown {
+    position: fixed;
+    top: 64px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+  }
+
+  .noti-list {
+    max-height: calc(100dvh - 240px);
+  }
+
+  .noti-toast-stack {
+    left: 12px;
+    right: 12px;
+    bottom: 80px;
+    width: auto;
+    max-width: none;
+  }
+
+  /* ===== Dùng chung ===== */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  .page-title {
+    font-size: 24px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 12px 12px;
+  }
+
+  .data-table:not(.acc-table) {
+    min-width: 760px;
+  }
+
+  .modal-overlay {
+    padding: 12px;
+  }
+
+  .modal-overlay > * {
+    max-height: calc(100dvh - 24px);
+  }
+
+  .modal-actions {
+    flex-wrap: wrap;
+  }
+
+  /* ===== Trang chủ ===== */
+  .home-today {
+    font-size: 24px;
+  }
+
+  .news-filters {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  /* ===== Thời khóa biểu ===== */
+  .timeline-wrapper {
+    --tl-day: 84px;
+  }
+
+  .timeline-day-col {
+    padding: 12px 12px;
+  }
+
+  .schedule-filters {
+    margin-left: 0;
+  }
+
+  /* ===== Tài khoản & phân quyền ===== */
+  .acc-role-badge {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+  }
+
+  /* ===== Hội nghị ===== */
+  .conf-prejoin {
+    min-height: 0;
+    gap: 20px;
+    padding: 0;
+  }
+
+  .conf-stage {
+    height: calc(100dvh - var(--topbar-h) - 32px);
+    min-height: 360px;
+    padding: 8px;
+    border-radius: 12px;
+  }
+
+  /* ===== Nhắn tin ===== */
+  .ms-layout {
+    height: calc(100dvh - var(--topbar-h));
+    min-height: 0;
+  }
+
+  .ms-layout:not(.thread-open) .ms-main,
+  .ms-layout:not(.thread-open) .ms-info,
+  .ms-layout.thread-open .ms-sidebar {
+    display: none;
+  }
+
+  .ms-sidebar {
+    width: 100%;
+    border-right: none;
+  }
+
+  .ms-sidebar-header {
+    display: block;
+  }
+
+  .ms-filters,
+  .ms-conv-body {
+    display: flex;
+  }
+
+  .ms-conv {
+    justify-content: flex-start;
+  }
+
+  .ms-conv-more {
+    display: inline-flex;
+  }
+
+  .ms-layout:not(.thread-open) .ms-conv.active {
+    background: transparent;
+  }
+
+  .ms-unread-dot {
+    position: static;
+    width: 12px;
+    height: 12px;
+    box-shadow: none;
+  }
+
+  .ms-back {
+    display: inline-flex;
+  }
+
+  .ms-thread-header {
+    gap: 8px;
+    padding: 8px 8px;
+  }
+
+  .ms-messages {
+    padding: 12px 12px 8px;
+  }
+
+  .ms-row-content {
+    max-width: 82%;
+  }
+
+  .ms-composer {
+    padding: 8px 8px calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .ms-info {
+    top: 57px;
+    left: 0;
+    width: auto;
+    border-left: none;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .topbar-left,
+  .topbar-right {
+    gap: 2px;
+  }
+
+  .crumb .crumb-icon {
+    display: none;
+  }
+}

@@ -1,0 +1,1581 @@
+/* ===== Trang Hội nghị ===== */
+.conf-topbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.conf-join {
+  flex: 0 1 480px;
+  min-width: 260px;
+}
+
+.conf-join-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 8px 0 20px;
+  border: 1px solid transparent;
+  border-radius: 28px;
+  background: var(--surface-3);
+  color: var(--text-muted);
+  transition:
+    background-color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+.conf-join-input:focus-within {
+  background: var(--surface);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.conf-join-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.conf-join-btn {
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--primary-text, var(--primary));
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.conf-join-btn:hover:not(:disabled) {
+  background: var(--hover-tint, var(--surface-2));
+}
+
+.conf-join-btn:disabled {
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.conf-join-error {
+  margin-top: 8px;
+  padding-left: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--danger-text);
+}
+
+.conf-new {
+  position: relative;
+}
+
+.conf-new-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 24px 0 20px;
+  border: none;
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--primary) 16%, var(--surface));
+  color: var(--primary-text, var(--primary));
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease-out);
+}
+
+.conf-new-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary) 24%, var(--surface));
+}
+
+.conf-new-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.conf-new-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  min-width: 300px;
+  padding: 8px 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.conf-new.centered .conf-new-menu {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.conf-new-menu button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  height: 48px;
+  padding: 0 20px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.conf-new-menu button svg {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.conf-new-menu button:hover:not(:disabled) {
+  background: var(--hover-tint, var(--surface-2));
+}
+
+.conf-new-menu button:disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.conf-dayhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin: 32px 0 24px;
+}
+
+.conf-dayhead-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.conf-dayhead-title h2 {
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.conf-date-input {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.conf-round-btn {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease-out);
+}
+
+.conf-round-btn:hover {
+  background: var(--hover-tint, var(--surface-2));
+  color: var(--text);
+}
+
+.conf-week {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.conf-today-btn {
+  height: 36px;
+  margin-right: 8px;
+  padding: 0 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.conf-today-btn:hover {
+  background: var(--hover-tint, var(--surface-2));
+}
+
+.conf-week-day {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border: none;
+  border-radius: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: transparent;
+  color: var(--text-2);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease-out);
+}
+
+.conf-week-name {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.conf-week-num {
+  font-size: 18px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.conf-week-day.today .conf-week-name,
+.conf-week-day.today .conf-week-num,
+.conf-week-day.selected .conf-week-name,
+.conf-week-day.selected .conf-week-num {
+  color: var(--primary-text, var(--primary));
+}
+
+.conf-week-day.selected {
+  background: color-mix(in srgb, var(--primary) 16%, var(--surface));
+}
+
+.conf-week-dot {
+  position: absolute;
+  bottom: 6px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.conf-empty-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 16px 48px;
+  text-align: center;
+}
+
+.conf-empty-art {
+  width: 320px;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 16px;
+}
+
+.conf-empty-art .art-line {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.conf-empty-art .art-fill-paper {
+  fill: var(--surface);
+}
+
+.conf-empty-art .art-fill-plum {
+  fill: color-mix(in srgb, var(--purple) 14%, var(--surface));
+}
+
+.conf-empty-art .art-fill-ochre {
+  fill: color-mix(in srgb, var(--warning) 40%, var(--surface));
+}
+
+.conf-empty-art .art-fill-green {
+  fill: var(--primary);
+}
+
+.conf-empty-art .art-fill-green-soft {
+  fill: color-mix(in srgb, var(--primary) 18%, var(--surface));
+}
+
+.conf-empty-art .art-dot {
+  fill: var(--warning);
+}
+
+.conf-empty-day h3 {
+  font-size: 32px;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.conf-empty-day p {
+  font-size: 16px;
+  color: var(--text-2);
+}
+
+.conf-empty-day .conf-new {
+  margin-top: 12px;
+}
+
+.conf-next-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  height: 36px;
+  margin-top: 4px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 18px;
+  background: transparent;
+  color: var(--primary-text, var(--primary));
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.conf-next-link:hover {
+  background: var(--hover-tint, var(--surface-2));
+}
+
+@media (max-width: 760px) {
+  .conf-join {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .conf-dayhead {
+    margin: 24px 0 16px;
+  }
+
+  .conf-dayhead-title h2 {
+    font-size: 24px;
+  }
+
+  .conf-week {
+    width: 100%;
+    gap: 0;
+  }
+
+  .conf-week-day {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    height: 56px;
+  }
+
+  .conf-round-btn {
+    width: 32px;
+  }
+
+  .conf-today-btn {
+    display: none;
+  }
+
+  .conf-empty-day h3 {
+    font-size: 24px;
+  }
+}
+
+.conf-room-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.conf-room {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.conf-room.live {
+  border-color: color-mix(in srgb, var(--danger) 35%, var(--border));
+}
+
+.conf-room-time {
+  width: 64px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.conf-room-start {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.conf-room-end {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.conf-room.ended .conf-room-start {
+  color: var(--text-muted);
+}
+
+.conf-room-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.conf-room-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.conf-room-title {
+  font-size: 16px;
+  color: var(--text);
+}
+
+.conf-room.ended .conf-room-title {
+  color: var(--text-2);
+}
+
+.conf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.conf-badge.live {
+  color: var(--danger-text);
+}
+
+.conf-badge.soon {
+  color: var(--warning-text);
+}
+
+.conf-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--danger);
+  animation: conf-pulse 1.4s infinite;
+}
+
+@keyframes conf-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.5);
+  }
+
+  70% {
+    box-shadow: 0 0 0 6px rgba(211, 47, 47, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(211, 47, 47, 0);
+  }
+}
+
+.conf-room-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.conf-room-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.conf-room-meta svg {
+  color: var(--text-muted);
+}
+
+.conf-room-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.conf-room-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.conf-avatar-stack {
+  display: flex;
+}
+
+.conf-avatar-stack .ui-avatar {
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.conf-avatar-stack .ui-avatar + .ui-avatar {
+  margin-left: -4px;
+}
+
+.conf-avatar-more {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -4px;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.conf-room-count {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.conf-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  font-family: var(--font-mono);
+  padding: 0 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease-out);
+}
+
+.conf-code svg {
+  color: var(--text-muted);
+}
+
+.conf-code:hover {
+  border-color: var(--border-strong);
+}
+
+.conf-room-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.conf-join-room {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.conf-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.conf-icon-btn:hover {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+.conf-icon-btn.danger:hover {
+  color: var(--danger);
+}
+
+.conf-confirm {
+  display: flex;
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .conf-room {
+    flex-wrap: wrap;
+  }
+
+  .conf-room-actions {
+    flex-direction: row;
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+.conf-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 20px 24px;
+  width: 560px;
+  max-width: calc(100vw - 32px);
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  color: var(--text);
+}
+
+.conf-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.conf-modal-header h3 {
+  font-size: 17px;
+}
+
+.conf-modal .modal-actions {
+  margin-top: 4px;
+}
+
+.conf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.conf-field > span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.conf-field > input,
+.conf-field > select,
+.conf-field > textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  outline: none;
+  font-family: inherit;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.conf-field > input:focus,
+.conf-field > select:focus,
+.conf-field > textarea:focus {
+  border-color: var(--primary);
+}
+
+.conf-field > textarea {
+  resize: vertical;
+}
+
+.conf-field-row {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 560px) {
+  .conf-field-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.conf-people-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0 12px;
+  color: var(--text-muted);
+}
+
+.conf-people-search:focus-within {
+  border-color: var(--primary);
+}
+
+.conf-people-search input {
+  border: none;
+  outline: none;
+  font-size: 14px;
+  padding: 8px 0;
+  width: 100%;
+  font-family: inherit;
+  background: transparent;
+  color: var(--text);
+}
+
+.conf-people-list {
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+.conf-people-list.tall {
+  max-height: 360px;
+}
+
+.conf-people-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.conf-people-item:hover {
+  background: var(--surface-3);
+}
+
+.conf-people-item.checked {
+  background: var(--primary-soft);
+}
+
+.conf-people-item input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+
+.conf-people-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.conf-people-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.conf-people-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.conf-people-empty {
+  padding: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.conf-form-error {
+  font-size: 13px;
+  color: var(--danger);
+}
+
+/* ===== Phòng họp ===== */
+.conf-notfound,
+.conf-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  min-height: calc(100vh - 60px - 48px);
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.conf-notfound h2 {
+  color: var(--text);
+  font-size: 22px;
+}
+
+.conf-left h2 {
+  color: var(--text);
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+.conf-state-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--danger-soft);
+  color: var(--danger);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.conf-left-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.conf-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 24px;
+  border: 1px solid var(--primary-fill);
+  border-radius: 20px;
+  background: var(--primary-fill);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+
+.conf-pill-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.conf-pill-btn.outline {
+  background: transparent;
+  border-color: var(--border-strong);
+  color: var(--primary-text, var(--primary));
+}
+
+.conf-pill-btn.outline:hover {
+  background: var(--hover-tint, var(--surface-2));
+  border-color: var(--border-strong);
+}
+
+.conf-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: var(--primary-text, var(--primary));
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+}
+
+.conf-prejoin {
+  display: grid;
+  grid-template-columns: minmax(0, 760px) minmax(280px, 400px);
+  justify-content: center;
+  gap: 48px;
+  align-items: center;
+  min-height: calc(100vh - 60px - 48px - 40px);
+  padding: 8px 0 24px;
+}
+
+.conf-preview {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #1a1816;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.conf-preview-off {
+  color: #efe9de;
+  font-size: 22px;
+}
+
+.conf-preview-name {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.conf-preview-controls {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 24px;
+}
+
+.conf-preview-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: transparent;
+  color: #fff;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+
+.conf-preview-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.conf-preview-btn.off {
+  background: #d63c2f;
+  border-color: #d63c2f;
+}
+
+.conf-preview-btn.off:hover {
+  background: #c4362a;
+  border-color: #c4362a;
+}
+
+.conf-prejoin-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.conf-prejoin-info h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.conf-prejoin-room {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.conf-prejoin-time {
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.conf-prejoin-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.conf-prejoin-people {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.conf-join-now {
+  height: 48px;
+  min-width: 200px;
+  padding: 0 32px;
+  border-radius: 24px;
+  font-size: 15px;
+  margin-top: 8px;
+}
+
+.conf-prejoin-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 8px;
+}
+
+.conf-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 18px;
+  background: transparent;
+  color: var(--primary-text, var(--primary));
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.conf-link-btn:hover {
+  background: var(--hover-tint, var(--surface-2));
+}
+
+.conf-notice {
+  font-size: 13px;
+  color: var(--danger);
+}
+
+@media (max-width: 1100px) {
+  .conf-prejoin {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .conf-preview-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .conf-preview-off {
+    font-size: 18px;
+  }
+
+  .conf-prejoin-info h1 {
+    font-size: 26px;
+  }
+}
+
+.conf-stage {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  height: calc(100vh - 60px - 48px);
+  min-height: 520px;
+  background: #1a1816;
+  border-radius: 16px;
+  padding: 12px;
+  overflow: hidden;
+  color: #efe9de;
+}
+
+.conf-stage:fullscreen {
+  height: 100vh;
+  border-radius: 0;
+}
+
+.conf-stage-main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.conf-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 4px;
+}
+
+.conf-stage-heading {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.conf-stage-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.conf-stage-sub {
+  font-size: 12px;
+  color: #a39a8c;
+}
+
+.conf-top-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #efe9de;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.conf-top-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.conf-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.conf-video.mirrored {
+  transform: scaleX(-1);
+}
+
+.conf-notice-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  background: #fff;
+  color: #1a1816;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  z-index: 3;
+  max-width: 90%;
+}
+
+.conf-code.dark {
+  background: transparent;
+  border-color: #5a544b;
+  color: #efe9de;
+}
+
+.conf-code.dark:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ===== Khung họp Jitsi ===== */
+
+.conf-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.conf-jitsi-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #111;
+}
+
+.conf-jitsi-frame {
+  position: absolute;
+  inset: 0;
+}
+
+.conf-jitsi-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.conf-jitsi-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  color: #efe9de;
+  background: #1a1816;
+}
+
+.conf-jitsi-overlay h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.conf-jitsi-overlay p {
+  margin: 0;
+  max-width: 420px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #a39a8c;
+}
+
+.conf-jitsi-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.conf-jitsi-spinner {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.18);
+  border-top-color: #93d6c0;
+  animation: conf-jitsi-spin 0.9s linear infinite;
+}
+
+@keyframes conf-jitsi-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conf-jitsi-spinner {
+    animation-duration: 3s;
+  }
+}
+/* ===== Phòng kín, link khách ===== */
+.conf-badge.private {
+  background: var(--surface-3);
+  color: var(--text-2);
+}
+
+.conf-prejoin-info .conf-badge.private {
+  align-self: flex-start;
+}
+
+.conf-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.conf-option input {
+  margin-top: 4px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+
+.conf-option > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.conf-option strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.conf-option small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.conf-dept-list {
+  max-height: 180px;
+}
+
+.conf-hint {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.conf-guest-created {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 12px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.conf-guest-url {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.conf-guest-url input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.conf-guest-url button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.conf-guest-item {
+  cursor: default;
+  justify-content: space-between;
+}
+
+.guest-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 16px;
+  text-align: center;
+  background: var(--bg, var(--surface));
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.guest-page h2 {
+  color: var(--text);
+  font-size: 22px;
+}
+
+.guest-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 420px;
+  max-width: 100%;
+  padding: 24px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  text-align: left;
+}
+
+.guest-form h1 {
+  font-size: 22px;
+  color: var(--text);
+}
+
+.guest-kicker {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.guest-meta {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.guest-form .primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.guest-call {
+  height: 100vh;
+  display: flex;
+  padding: 8px;
+  background: #111;
+}
+
+/* ===== Khung họp sống ngoài các trang ===== */
+.meeting-host {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #111;
+}
+
+.meeting-host.full {
+  z-index: 40;
+  border-radius: 12px;
+}
+
+.meeting-host.mini {
+  z-index: 150;
+  right: 24px;
+  bottom: 96px;
+  width: 360px;
+  height: 250px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+}
+
+.meeting-host:fullscreen {
+  border-radius: 0;
+}
+
+.meeting-host-frame {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.meeting-host-frame .conf-jitsi-wrap {
+  border-radius: 0;
+}
+
+.meeting-mini-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px 4px 12px;
+  background: #1a1816;
+  color: #efe9de;
+  flex-shrink: 0;
+}
+
+.meeting-mini-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.meeting-mini-name {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meeting-mini-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #c9c1b4;
+  flex-shrink: 0;
+}
+
+.meeting-mini-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #efe9de;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.meeting-mini-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.meeting-mini-btn.danger,
+.conf-top-btn.danger {
+  background: #d63c2f;
+  color: #fff;
+}
+
+.meeting-mini-btn.danger:hover,
+.conf-top-btn.danger:hover {
+  background: #c4362a;
+}
+
+.conf-stage .conf-notice-toast {
+  z-index: 60;
+}
+
+@media (max-width: 600px) {
+  .meeting-host.mini {
+    right: 12px;
+    bottom: 84px;
+    width: calc(100vw - 24px);
+    max-width: 320px;
+    height: 210px;
+  }
+}

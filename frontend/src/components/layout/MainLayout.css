@@ -1,0 +1,20 @@
+.app-layout {
+  display: flow-root;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.app-content {
+  margin-top: var(--topbar-h);
+  margin-left: var(--sidebar-w);
+  padding: 24px 32px;
+  min-height: calc(100vh - var(--topbar-h));
+}
+
+.app-content.collapsed {
+  margin-left: var(--sidebar-w-collapsed);
+}
+
+.app-content.full-bleed {
+  padding: 0;
+}

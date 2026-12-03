@@ -1,0 +1,66 @@
+.call-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  color: var(--text);
+  text-decoration: none;
+  transition: color var(--dur) var(--ease-out);
+}
+
+.call-link span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.call-link svg {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: color var(--dur) var(--ease-out);
+}
+
+.call-link:hover,
+.call-link:hover svg {
+  color: var(--primary-text);
+}
+
+.call-link:hover span:not(.keycap) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.call-link .keycap {
+  transition:
+    border-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
+}
+
+.call-link:hover .keycap {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+}
+
+.call-link.disabled {
+  cursor: default;
+}
+
+.call-link.disabled:hover,
+.call-link.disabled:hover svg {
+  color: inherit;
+}
+
+.call-link.disabled:hover svg {
+  color: var(--text-muted);
+}
+
+.call-link.disabled:hover span:not(.keycap) {
+  text-decoration: none;
+}
+
+.call-link.disabled:hover .keycap {
+  border-color: var(--border);
+}
+
+.call-link-empty {
+  color: var(--text-muted);
+}

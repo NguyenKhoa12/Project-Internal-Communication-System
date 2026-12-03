@@ -1,0 +1,62 @@
+.ui-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 600;
+  line-height: 1;
+  flex-shrink: 0;
+  user-select: none;
+  letter-spacing: 0.02em;
+}
+
+.ui-avatar {
+  --avatar-default-bg: #d9d1c4;
+  --avatar-default-fg: #ffffff;
+  background: var(--avatar-default-bg);
+}
+
+:root[data-theme='dark'] .ui-avatar {
+  --avatar-default-bg: #3e3a34;
+  --avatar-default-fg: #8a847a;
+}
+
+.ui-avatar.has-photo {
+  background: var(--surface-3);
+}
+
+.ui-avatar-default {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  display: block;
+  fill: var(--avatar-default-fg);
+}
+
+.ui-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.ui-avatar-online {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 28%;
+  height: 28%;
+  min-width: 10px;
+  min-height: 10px;
+  background: var(--success);
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+}
+
+.ui-avatar-online.off {
+  background: var(--border-strong);
+}

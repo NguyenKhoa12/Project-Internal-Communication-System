@@ -1,0 +1,428 @@
+/* ===== Trang đăng nhập ===== */
+.login-page {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  background:
+    var(--login-bg, none) center / cover no-repeat,
+    var(--bg);
+}
+
+.login-toolbar {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+
+.login-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition:
+    border-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
+}
+
+.login-tool-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.login-tool-btn.icon {
+  width: 36px;
+  padding: 0;
+  justify-content: center;
+}
+
+/* ===== Khung đăng nhập ===== */
+.login-card {
+  display: flex;
+  width: 1000px;
+  max-width: 100%;
+  min-height: 580px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  animation: ui-pop-in var(--dur-slow) var(--ease-out);
+}
+
+/* ===== Cột trái ===== */
+.login-left {
+  position: relative;
+  flex: 0 0 46%;
+  min-width: 0;
+  background: #221d18;
+  color: #fff;
+  overflow: hidden;
+}
+
+.login-left-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.login-left-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 32px 32px;
+  background:
+    linear-gradient(180deg, rgba(24, 20, 16, 0.6) 0%, rgba(24, 20, 16, 0) 28%),
+    linear-gradient(0deg, rgba(24, 20, 16, 0.92) 0%, rgba(24, 20, 16, 0.66) 34%, rgba(24, 20, 16, 0) 64%);
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.login-brand-logo {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.login-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.login-brand-text strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.login-brand-text span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.login-pitch h3 {
+  max-width: 360px;
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.login-features {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+}
+
+.login-features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.login-feature-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ===== Cột phải ===== */
+.login-right {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 44px;
+}
+
+.login-right form {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-form-head {
+  margin-bottom: 28px;
+}
+
+.login-form-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: var(--surface-3);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+}
+
+.login-right h2 {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.input-group label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+  margin-bottom: 8px;
+}
+
+.input-group input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  background: var(--surface);
+  color: var(--text);
+  transition:
+    border-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+.input-group input:hover {
+  border-color: var(--border-strong);
+}
+
+.input-group input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.login-field {
+  position: relative;
+  display: flex;
+}
+
+.login-field input {
+  flex: 1;
+  min-width: 0;
+  padding-left: 40px;
+}
+
+.login-field-icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.login-password {
+  position: relative;
+  display: flex;
+}
+
+.login-password input {
+  flex: 1;
+  min-width: 0;
+  padding-right: 44px;
+}
+
+.login-password input::-ms-reveal {
+  display: none;
+}
+
+.login-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.login-password-toggle:hover {
+  color: var(--text);
+  background: var(--surface-3);
+}
+
+.login-remember {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--text-2);
+  cursor: pointer;
+  user-select: none;
+}
+
+.login-remember input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--primary-fill);
+  cursor: pointer;
+}
+
+.login-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--danger-text);
+  background: var(--danger-soft);
+  border: 1px solid color-mix(in srgb, var(--danger) 22%, transparent);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.login-error svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.login-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+  height: 44px;
+  padding: 0 16px;
+  background: var(--primary-fill);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease-out);
+}
+
+.login-btn:hover {
+  background: var(--primary-hover);
+}
+
+.login-btn:disabled {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.login-spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  animation: login-spin 0.7s linear infinite;
+}
+
+@keyframes login-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.login-help {
+  margin-top: 20px;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* ===== Màn hình nhỏ ===== */
+@media (max-width: 760px) {
+  .login-page {
+    padding: 64px 16px 20px;
+    align-items: flex-start;
+  }
+
+  .login-card {
+    flex-direction: column;
+    min-height: 0;
+    border-radius: 16px;
+  }
+
+  .login-left {
+    flex: none;
+    height: 148px;
+  }
+
+  .login-left-overlay {
+    justify-content: flex-end;
+    padding: 16px 20px;
+    background: linear-gradient(0deg, rgba(24, 20, 16, 0.88) 0%, rgba(24, 20, 16, 0.3) 70%, rgba(24, 20, 16, 0.1) 100%);
+  }
+
+  .login-pitch {
+    display: none;
+  }
+
+  .login-right {
+    padding: 24px 20px 28px;
+  }
+
+  .login-form-head {
+    margin-bottom: 20px;
+  }
+
+  .login-right h2 {
+    font-size: 24px;
+  }
+}

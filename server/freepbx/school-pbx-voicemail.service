@@ -1,0 +1,12 @@
+[Unit]
+Description=Đẩy lời nhắn thoại FreePBX sang app và đặt lời chào hộp thư (school-pbx)
+After=network-online.target asterisk.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=asterisk
+Group=asterisk
+StateDirectory=school-pbx
+ExecStart=-/usr/local/sbin/school-pbx-voicemail-greeting
+ExecStart=/usr/local/sbin/school-pbx-voicemail-push

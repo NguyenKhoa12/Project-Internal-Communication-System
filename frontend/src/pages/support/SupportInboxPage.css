@@ -1,0 +1,135 @@
+/* ===== Tiếp nhận hỗ trợ ===== */
+
+.ms-thread-sub.sp-thread-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sp-thread-sub .rq-status {
+  flex-shrink: 0;
+}
+
+.sp-thread-dept {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sp-conv-done {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--success);
+}
+
+.ms-row.own .ms-sender.sp-agent {
+  margin: 0 12px 4px 0;
+}
+
+.sp-inbox .ms-event {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  align-self: stretch;
+  max-width: none;
+  margin: 16px 0;
+}
+
+.sp-inbox .ms-event::before,
+.sp-inbox .ms-event::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.ms-event.sp-event-done {
+  color: var(--success-text);
+}
+
+.sp-earlier {
+  align-self: center;
+  margin: 4px 0 8px;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sp-earlier:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.sp-placeholder-hint {
+  max-width: 420px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sp-linked-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 -8px;
+  padding: 0;
+  list-style: none;
+}
+
+.sp-linked {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sp-linked:hover {
+  background: var(--surface-3);
+}
+
+.sp-linked-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.sp-linked-title {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (hover: none) {
+  .sp-inbox .ms-conv {
+    padding-right: 8px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1200px) {
+  .sp-inbox .ms-info {
+    top: 65px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 900px) {
+  .sp-conv-done {
+    display: none;
+  }
+}

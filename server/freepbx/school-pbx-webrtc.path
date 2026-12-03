@@ -1,0 +1,8 @@
+[Unit]
+Description=Bật WebRTC mỗi khi FreePBX ghi lại cấu hình PJSIP
+
+[Path]
+PathChanged=/etc/asterisk/pjsip.endpoint.conf
+
+[Install]
+WantedBy=multi-user.target
