@@ -2,13 +2,15 @@
 
 [English](#english) | [Tiếng Việt](#tiếng-việt)
 
+User guide / Hướng dẫn sử dụng: [English](#7-user-guide) | [Tiếng Việt](#17-hướng-dẫn-sử-dụng-web)
+
 ## English
 
 An internal phone system for a school, made of a browser-based website, an API server and a FreePBX phone server. Staff sign in to the website to call with a WebRTC softphone, read call history and voicemail, chat, join video meetings, check timetables and assignments, send support requests and read the news board. Administrators manage accounts, roles, departments and system settings.
 
 This is a student project, not a system in production use.
 
-The full installation guide for the API server, FreePBX and Jitsi, and the API reference, are in the Vietnamese section (sections 8–13).
+How to use each feature of the website is in [7. User guide](#7-user-guide). The full installation guide for the API server, FreePBX and Jitsi, and the API reference, are in the Vietnamese section (sections 8–13).
 
 ---
 
@@ -113,11 +115,112 @@ Build-time variables: `VITE_API_URL` (default `https://schoolapi.lan:4444/api`),
 
 ---
 
+### 7. User guide
+
+The left menu only shows the pages your account is allowed to use, so you may not see every item below.
+
+#### 7.1. Signing in and general use
+
+- Sign in with the username and password an administrator gave you. Tick "Remember me for 7 days" to stay signed in on your own computer. If you forget your password, ask an administrator to reset it.
+- If you are using a temporary password, the website opens the Set a new password page. The new password needs at least 8 characters, an uppercase letter and a special character, and must not contain the username. To change it later: Settings > Account > Password.
+- An account can only be signed in on one computer at a time. To switch computers, log out on the old one first.
+- The top bar has:
+  - **Search features** (`Ctrl K`): type a page name or keyword (for example "call", "timetable", "password") and press Enter to open it.
+  - The Tiếng Việt / English switch and the light / dark switch.
+  - **Notifications** (bell): new posts, new assignments, meeting invitations, being added to a chat group, support requests waiting for you. Click a notification to open it, click "Mark all as read" to clear the unread count.
+  - Your avatar: Personal details or Log out.
+- The button at the top of the menu collapses it to icons only.
+
+#### 7.2. Home and News board
+
+- **Home**: clock, your extension, up to 3 recent posts (pinned posts always keep a place), upcoming meetings and shortcuts. Click "See the whole news board" to open the News board.
+- **News board**: newest posts first. Filter by category, keyword and From – To date. Click a photo to enlarge it, click the heart to like a post.
+- Posting (needs the send notifications permission), **Post news** tab:
+  1. Enter a title and text, pick a category (General, Academic, Events, Urgent).
+  2. Add up to 10 photos, each with its own caption; choose a photo layout (Grid, Large on the left, Large on top, Carousel) and the photo shown on Home.
+  3. Choose who receives it: the whole school, one department, one staff member, or a group of people you pick.
+  4. Turn on Pin to feature the post on Home, check the Preview, then click **Post** (or `Ctrl + Enter`).
+- **Manage** tab: your posts with read and like counts; pin / unpin, delete, filter by sender.
+
+#### 7.3. Timetable and Assignments
+
+- **Timetable**: a weekly timeline, each day split into three parts (Morning 5:00–13:00, Afternoon 13:00–21:00, Night 21:00–5:00). Use Previous week / Today / Next week to move between weeks, pick the part of the day to show, and choose "Mine" or "Everyone" to see your own or everyone's assignments ("Everyone" is shown to managers only). Users who manage the timetable click a time cell to write a subject or note, then Save.
+- **Assignments**: assignments week by week, search by task, person or place; turn on "Hide empty days" for a shorter list.
+- Adding an assignment (timetable managers): click **Add assignment**, pick the type (Teaching, Meeting, Other), enter the task, date, start and end time, place, choose one or more people, then Save. The website warns when it overlaps another assignment of the same person. The people assigned get a notification on the bell. Faculty heads can only assign staff in their own faculty.
+
+#### 7.4. Calling
+
+The softphone runs inside the browser. When the browser asks to use the microphone, choose Allow. The connection status is in Settings > Calls.
+
+- **Dialer**: type the number on the keyboard or the on-screen keypad, then click **Call**. While you type, the website suggests contacts and recent numbers. The **Recent** tab lists outgoing, incoming and missed calls (click to call back); the **Contacts** tab lets you find a person and call.
+- Calling outside numbers is for switchboard operators only; turn on "Add the 9 prefix for outside numbers" if the PBX needs 9 to dial out. Other staff ask an operator to call outside for them.
+- You can also click the call button next to a name on the Staff directory or Call history page.
+- During a call: mute / unmute, **Hold**, **Transfer call** (pick a block, a department, then a person who is online), **Record call** (click again to stop and save to Voicemail), **Minimize** the call screen to keep using other pages, **End call**.
+- Incoming call: a bar appears on every page, click **Answer** or **Decline**. If you do not answer, the caller goes to your voicemail.
+- When a call fails, the website shows the reason (busy, not online, microphone not allowed...).
+
+#### 7.5. Call history, Call statistics, Voicemail
+
+- **Call history**: your calls (users allowed to see the whole school see every call). Filter by From – To date, result (Answered, Missed, Failed), department and keyword; click "Clear filters" to reset. Click **Export CSV** to download exactly the calls shown, as a file Excel can open.
+- **Call statistics**: pick a date range to see total calls, answer rate, talk time, internal / outgoing / incoming calls; charts by day and by hour (switch between Bars, Line, Pie), and "Show as a table" for exact numbers.
+- **Voicemail**: the **Incoming voicemail** tab holds messages people left when you did not answer (filter Not heard / Heard); the **My recordings** tab holds the calls you recorded. Each item has Play, Download and Delete. Only you can listen to them.
+
+#### 7.6. Messages
+
+- Pick a person or group in the left list; filter Unread / Groups / Direct or search by name.
+- Type and press Enter to send. The buttons next to the input send emoji, photos, files (up to 20 MB, drag and drop also works) and voice messages; the 👍 button sends a quick like.
+- Hover a message to react, or open "More" to **Forward**, **Pin message** (up to 3 messages), **Unsend** (your own messages) or **Remove for me**.
+- The conversation menu: Mark as read, Mute, Delete chat (only on your side), and the photos / files / audio sent in it.
+- **New group**: give it a name and pick members. Users with the permission also have **New department group** (adds every staff member of the department).
+- Group leaders open **Manage group** to rename, change the group photo, add / remove members, make someone else leader, block one person from sending, turn on "Only leaders can send" or delete the group. Other members can Leave group.
+
+#### 7.7. Support
+
+- **Sending a request**: open Support, click **New request** (or pick a common task), choose the request type, fill in the content using the suggested lines, set the priority, attach files if needed (up to 5 files at a time, 20 MB each), then **Send request**. The "How it is handled" panel shows who approves the request and which unit handles it.
+- Follow it in the **My requests** tab. Open a request to see its status, history and talk with the handler. When the status is "Needs more info", reply inside the request. A request that is not finished yet can be cancelled with Cancel request.
+- **Live support**: click the "Message support" button (on every page) for a quick question; support staff reply in that chat window.
+- **Handlers** (the assigned unit, approvers): the **To handle** tab lists requests waiting for you. Inside a request, the **Actions** panel has Take request, Start work, Ask for more info, Send for approval, Move to another team, assign a handler, change priority, Complete or Reject; approvers have Approve / Decline.
+- **Support staff**: the **Support chats** tab to answer live support chats, mark them Complete / Reopen, and "Create request" on behalf of the person chatting to send it to the right unit.
+- **Administrators**: the **Settings** tab to add groups and add / edit request types (handling unit, approver, default priority, suggested content, common, hide types no longer used).
+
+#### 7.8. Meetings
+
+- **New meeting > Start an instant meeting** opens a room right away; or type a room code / link in the box next to it to join.
+- **Schedule**: enter the title, date, start time, duration, description, pick participants and who may enter (Anyone with an account and the link, or Private meeting: only invited people and the departments you choose). Invited people get a notification on the bell.
+- Meetings are listed by day and week. Each one has Open room, Copy meeting link and Delete meeting (host).
+- Before entering, a screen lets you check the microphone and camera; click **Join now**. Inside the room use the usual Jitsi controls; **Add people** invites other staff, **Leave the meeting** exits.
+- **Guest links**: create a link for people outside the school (no account needed), with a lifetime of 5 minutes to 5 hours and a note. The link is shown only once, so copy it and send it straight away; you can Revoke it at any time. Guests open the link, enter their name and join.
+
+#### 7.9. Staff directory and Departments
+
+- **Staff directory**: search and filter by department, position and status; click the call button to call that person's extension.
+- Users who manage staff: **Add staff** (full name, position, department, extension, phone number), edit, delete. Faculty heads only manage staff in their own faculty. A staff member who has an account must have the account deleted before the record can be deleted.
+- **Departments**: list by block, staff count and code. **Add department** needs a name, a block and a 3-digit code (a code cannot be changed once set). A department can only be deleted when it has no staff; the Switchboard department cannot be deleted.
+
+#### 7.10. Accounts and roles (administrators)
+
+- **Accounts** tab: counts of active and locked accounts and staff without an account; filter by role and status.
+- **Create account**: pick a staff member without an account (or click a name under "Staff without an account"), set the username, password (or "Generate a random password"), role, and permissions by role or custom for this account. The extension number is assigned automatically.
+- Each account has: Edit role & permissions, **Reset password** (tick "Require a password change at next sign-in" and send the temporary password through a safe channel), Lock / Unlock account, Delete account. You cannot lock, delete or change the permissions of the account you are signed in with.
+- **Roles & permissions** tab: edit each role's description; in the **Permission matrix** tick permissions for each role, then **Save changes** (or Undo, Restore defaults). Administrators always have every permission.
+
+#### 7.11. Settings
+
+- **Account**: change your avatar (drag and zoom to frame it, then Save picture), edit your phone number and birth date, change your password. Full name and position are updated by whoever manages staff.
+- **Appearance & language**: light / dark, Tiếng Việt / English.
+- **Calls**: call volume, ring volume, softphone connection status (Connected / Not connected).
+- **Notifications**: turn the sound and pop-up for new notifications on or off.
+- **System settings** (administrators): site logo; background image, side image, headline and intro lines of the sign-in page; footer (school name, parent organization, campuses, social networks, phone, email, website).
+
+---
+
 ## Tiếng Việt
 
 Hệ thống tổng đài nội bộ cho trường học, gồm trang web chạy trên trình duyệt, máy chủ API và tổng đài FreePBX. Nhân viên đăng nhập web để gọi điện bằng softphone WebRTC, xem lịch sử cuộc gọi và hộp thư thoại, nhắn tin, họp trực tuyến, xem thời khóa biểu và bảng phân công, gửi yêu cầu hỗ trợ và đọc bảng tin. Quản trị viên quản lý tài khoản, vai trò, khoa / phòng ban và cấu hình hệ thống.
 
 Đây là sản phẩm đồ án, không phải hệ thống vận hành thực tế.
+
+Cách dùng từng chức năng trên web xem ở [17. Hướng dẫn sử dụng web](#17-hướng-dẫn-sử-dụng-web).
 
 ---
 
@@ -650,3 +753,102 @@ Người ngoài nhóm mở được web khi API bật Tailscale Funnel, dùng đ
 | Sửa code server mà web không đổi | API chưa được chép lên máy chủ: làm lại mục 8.4 và kiểm tra bằng `grep` |
 | API ghi "Access denied for user 'schoolpbx'" | `DB_PASSWORD` trong `.env` không khớp mật khẩu user MySQL |
 | API dừng với "SIP_SECRET_KEY không khớp" | Đổi hoặc mất khóa: đặt lại khóa đúng, hoặc xóa secret đã mã hóa rồi chạy `npm run sync-freepbx-secrets` |
+
+---
+
+### 17. Hướng dẫn sử dụng web
+
+Menu bên trái chỉ hiện những trang tài khoản của bạn có quyền dùng, nên có thể bạn không thấy đủ các mục dưới đây.
+
+#### 17.1. Đăng nhập và thao tác chung
+
+- Đăng nhập bằng tên đăng nhập và mật khẩu quản trị viên cấp. Chọn "Ghi nhớ tôi trong 7 ngày" để không phải đăng nhập lại trên máy của mình. Quên mật khẩu thì nhờ quản trị viên đặt lại.
+- Nếu đang dùng mật khẩu tạm, web chuyển sang trang Đặt mật khẩu mới. Mật khẩu mới cần ít nhất 8 ký tự, có chữ in hoa và ký tự đặc biệt, không chứa tên đăng nhập. Muốn đổi mật khẩu sau này: Cài đặt > Thông tin tài khoản > Mật khẩu.
+- Mỗi tài khoản chỉ đăng nhập ở một máy tại một thời điểm. Muốn dùng máy khác, bấm Đăng xuất ở máy cũ trước.
+- Thanh trên cùng có:
+  - Ô **Tìm chức năng** (`Ctrl K`): gõ tên hoặc từ khóa (ví dụ "gọi", "tkb", "mật khẩu") rồi Enter để mở trang.
+  - Nút đổi ngôn ngữ Tiếng Việt / English và nút giao diện sáng / tối.
+  - **Chuông thông báo**: bài mới trên bảng tin, phân công mới, lời mời họp, được thêm vào nhóm chat, yêu cầu hỗ trợ cần xử lý. Bấm một thông báo để mở đúng chỗ, bấm "Đánh dấu đã đọc" để xóa số chưa đọc.
+  - Ảnh đại diện: mở Thông tin cá nhân hoặc Đăng xuất.
+- Nút ở đầu menu thu gọn menu thành cột biểu tượng.
+
+#### 17.2. Trang chủ và Bảng tin
+
+- **Trang chủ**: đồng hồ, máy nhánh của bạn, tối đa 3 tin mới (bài được ghim luôn có chỗ), cuộc họp sắp tới và lối tắt. Bấm "Xem toàn bộ bảng tin" để sang Bảng tin.
+- **Bảng tin**: bài mới nhất ở trên. Lọc theo loại tin, từ khóa và Từ ngày – Đến ngày. Bấm ảnh để xem lớn, bấm hình trái tim để thích bài.
+- Đăng bài (cần quyền gửi thông báo), tab **Đăng tin**:
+  1. Nhập tiêu đề, nội dung, chọn chuyên mục (Thông báo chung, Đào tạo, Sự kiện, Khẩn).
+  2. Thêm tối đa 10 ảnh, mỗi ảnh có dòng nội dung riêng; chọn cách xếp ảnh (Lưới, Ảnh lớn bên trái, Ảnh lớn phía trên, Trượt ngang) và ảnh hiện ở Trang chủ.
+  3. Chọn người nhận: Toàn trường, một khoa / phòng ban, một nhân viên, hoặc nhóm người tự chọn.
+  4. Bật Ghim nếu muốn bài nổi bật ở Trang chủ, xem lại ở khung Xem trước rồi bấm **Đăng** (hoặc `Ctrl + Enter`).
+- Tab **Quản lý**: các bài đã đăng kèm lượt đọc, lượt thích; ghim / bỏ ghim, xóa bài, lọc theo người đăng.
+
+#### 17.3. Thời khóa biểu và Bảng phân công
+
+- **Thời khóa biểu**: lịch theo tuần, mỗi ngày chia ba buổi (Sáng 5:00–13:00, Trưa 13:00–21:00, Tối 21:00–5:00). Dùng Tuần trước / Hôm nay / Tuần sau để chuyển tuần, chọn buổi để xem, chọn "Của tôi" hoặc "Tất cả" để xem phân công của mình hay của mọi người (chỉ người quản lý thấy "Tất cả"). Người có quyền quản lý lịch bấm vào một ô giờ để ghi tên môn học / ghi chú, bấm Lưu.
+- **Bảng phân công**: xem phân công theo tuần, tìm theo nội dung, người, địa điểm; bật "Ẩn ngày trống" để gọn hơn.
+- Thêm phân công (người quản lý lịch): bấm **Thêm phân công**, chọn loại (Lịch dạy, Họp, Công việc khác), nhập nội dung, ngày, giờ từ – đến, địa điểm, chọn một hoặc nhiều người rồi Lưu. Web báo nếu trùng giờ với phân công khác của người đó. Người được giao nhận thông báo trên chuông. Trưởng khoa chỉ phân công được cho nhân viên trong khoa.
+
+#### 17.4. Gọi điện
+
+Softphone chạy ngay trong trình duyệt. Khi trình duyệt hỏi quyền dùng micro, chọn Cho phép. Trạng thái kết nối xem ở Cài đặt > Cài đặt cuộc gọi.
+
+- **Tổng đài**: gõ số bằng bàn phím máy tính hoặc bấm phím trên màn hình, rồi bấm **Gọi**. Khi gõ, web gợi ý người trong danh bạ và số vừa gọi. Tab **Gần đây** có cuộc gọi đi, đến, nhỡ (bấm để gọi lại), tab **Danh bạ** để tìm người và gọi.
+- Gọi số bên ngoài chỉ dành cho Tổng đài viên; bật "Tự thêm đầu số 9" nếu tổng đài cần quay 9 để ra ngoài. Người khác cần gọi ra ngoài thì nhờ Tổng đài viên.
+- Cũng có thể bấm nút gọi cạnh tên người ở Danh sách nhân sự hoặc Danh sách cuộc gọi.
+- Trong cuộc gọi: tắt / bật micro, **Giữ máy**, **Chuyển cuộc gọi** (chọn khối, khoa / phòng ban rồi người đang trực tuyến), **Ghi âm cuộc gọi** (bấm lần nữa để dừng và lưu vào Hộp thư thoại), **Thu nhỏ** màn hình cuộc gọi để vẫn dùng các trang khác, **Kết thúc cuộc gọi**.
+- Có cuộc gọi đến: thanh báo hiện ở mọi trang, bấm **Trả lời** hoặc **Từ chối**. Không nghe máy thì người gọi được chuyển vào hộp thư thoại.
+- Nếu gọi không được, web hiện lý do (máy bận, người nhận không trực tuyến, chưa cho phép micro...).
+
+#### 17.5. Danh sách cuộc gọi, Thống kê, Hộp thư thoại
+
+- **Danh sách cuộc gọi**: lịch sử cuộc gọi của bạn (người có quyền xem toàn trường thấy mọi cuộc gọi). Lọc theo Từ ngày – Đến ngày, loại (Đã trả lời, Nhỡ, Thất bại), khoa / phòng ban, từ khóa; bấm "Xóa lọc" để bỏ lọc. Bấm **Xuất CSV** để tải đúng các cuộc gọi đang hiện thành file mở được bằng Excel.
+- **Thống kê cuộc gọi**: chọn khoảng ngày để xem tổng số cuộc gọi, tỉ lệ trả lời, thời gian đàm thoại, gọi nội bộ / ra ngoài / từ ngoài vào; biểu đồ theo ngày và theo giờ (đổi kiểu Cột, Đường, Tròn), bấm "Xem số liệu dạng bảng" để xem số cụ thể.
+- **Hộp thư thoại**: tab **Hộp thư thoại đến** là lời nhắn người khác để lại khi bạn không nghe máy (lọc Chưa nghe / Đã nghe), tab **Hộp thư thoại của tôi** là các bản ghi âm cuộc gọi bạn đã ghi. Mỗi mục có nút Nghe, Tải về, Xóa. Chỉ chính bạn nghe được.
+
+#### 17.6. Nhắn tin
+
+- Chọn người hoặc nhóm ở danh sách bên trái; lọc Chưa đọc / Nhóm / Cá nhân hoặc tìm theo tên.
+- Gõ tin rồi Enter để gửi. Nút bên cạnh ô nhập để gửi biểu tượng cảm xúc, ảnh, tệp (tối đa 20 MB, kéo thả vào khung chat cũng được) và ghi tin nhắn thoại; nút 👍 gửi nhanh.
+- Di chuột vào một tin để thả cảm xúc, hoặc mở "Thêm" để **Chuyển tiếp**, **Ghim** (tối đa 3 tin), **Thu hồi** (với tin của mình) hay **Xóa ở phía tôi**.
+- Menu của đoạn chat: Đánh dấu là đã đọc, Tắt thông báo, Xóa đoạn chat (chỉ xóa phía bạn), xem ảnh / tệp / âm thanh đã gửi.
+- **Tạo nhóm**: đặt tên, chọn thành viên. Người có quyền có thêm **Tạo nhóm theo phòng ban** (tự thêm toàn bộ nhân viên của phòng ban).
+- Trưởng nhóm vào **Quản lý nhóm** để đổi tên, đổi ảnh nhóm, thêm / xóa thành viên, chỉ định trưởng nhóm khác, chặn một người gửi tin, bật "Chỉ trưởng nhóm được nhắn" hoặc xóa nhóm. Thành viên thường có thể Rời nhóm.
+
+#### 17.7. Hỗ trợ
+
+- **Gửi yêu cầu**: vào Hỗ trợ, bấm **Tạo yêu cầu** (hoặc chọn một việc thường gặp), chọn loại yêu cầu, điền nội dung theo gợi ý sẵn, chọn mức ưu tiên, đính kèm tệp nếu cần (tối đa 5 tệp mỗi lần, mỗi tệp 20 MB) rồi **Gửi yêu cầu**. Khung "Quy trình xử lý" cho biết yêu cầu sẽ được ai duyệt và bộ phận nào xử lý.
+- Theo dõi ở tab **Yêu cầu của tôi**. Mở một yêu cầu để xem trạng thái, lịch sử xử lý và trao đổi với người xử lý. Khi trạng thái là "Cần bổ sung thông tin", trả lời ngay trong yêu cầu đó. Yêu cầu chưa xong có thể Hủy.
+- **Hỗ trợ trực tuyến**: bấm nút "Nhắn tin cho bộ phận hỗ trợ" (có ở mọi trang) để hỏi nhanh, nhân viên hỗ trợ trả lời ngay trong khung chat đó.
+- **Người xử lý** (bộ phận được giao, người phê duyệt): tab **Cần xử lý** là các yêu cầu chờ bạn. Trong yêu cầu, khung **Xử lý** có Tiếp nhận, Bắt đầu xử lý, Yêu cầu bổ sung thông tin, Chuyển phê duyệt, Chuyển bộ phận, giao người xử lý, đổi mức ưu tiên, Hoàn thành hoặc Từ chối; người phê duyệt có Phê duyệt / Không phê duyệt.
+- **Nhân viên hỗ trợ**: tab **Tin nhắn hỗ trợ** để trả lời tin chat hỗ trợ, đánh dấu Hoàn thành / Mở lại, và "Tạo yêu cầu" thay cho người đang nhắn để chuyển tới bộ phận xử lý.
+- **Quản trị viên**: tab **Cấu hình** để thêm nhóm, thêm / sửa loại yêu cầu (bộ phận tiếp nhận, người phê duyệt trước, mức ưu tiên mặc định, gợi ý nội dung, thường dùng, ẩn loại không còn dùng).
+
+#### 17.8. Hội nghị (họp trực tuyến)
+
+- **Cuộc họp mới > Bắt đầu cuộc họp tức thì** để mở phòng ngay; hoặc nhập mã / đường liên kết phòng vào ô bên cạnh để tham gia.
+- **Lên lịch họp**: nhập tiêu đề, ngày, giờ bắt đầu, thời lượng, nội dung, chọn người tham gia, chọn ai được vào phòng (Mọi tài khoản có link, hoặc Phòng kín: chỉ người được mời và các khoa / phòng ban được chọn). Người được mời nhận thông báo trên chuông.
+- Danh sách cuộc họp xem theo ngày, theo tuần. Mỗi cuộc họp có nút Vào phòng, Sao chép liên kết, Xóa (người chủ trì).
+- Trước khi vào phòng có màn hình thử micro, camera; bấm **Tham gia ngay**. Trong phòng dùng các nút của Jitsi như bình thường; nút **Mời thêm người** để mời nhân viên khác, **Rời cuộc họp** để thoát.
+- **Link khách**: tạo link cho người ngoài trường (không cần tài khoản), đặt thời hạn 5 phút – 5 giờ và ghi chú. Link chỉ hiện một lần, chép gửi cho khách ngay; có thể Thu hồi link bất cứ lúc nào. Khách mở link, nhập tên rồi vào phòng.
+
+#### 17.9. Nhân sự và Khoa / Phòng ban
+
+- **Danh sách nhân sự**: tìm và lọc theo khoa / phòng ban, chức vụ, trạng thái; bấm nút gọi để gọi máy nhánh của người đó.
+- Người có quyền quản lý nhân sự: **Thêm nhân viên** (họ tên, chức vụ, khoa / phòng ban, máy nhánh, số điện thoại), sửa, xóa. Trưởng khoa chỉ quản lý nhân viên trong khoa của mình. Nhân viên đang có tài khoản phải xóa tài khoản trước khi xóa hồ sơ.
+- **Khoa / Phòng ban**: xem danh sách theo khối, số nhân viên, mã số. **Thêm khoa / phòng ban** cần tên, khối và mã 3 chữ số (mã đã đặt thì không đổi được). Chỉ xóa được khi không còn nhân viên; phòng Tổng đài không xóa được.
+
+#### 17.10. Tài khoản và phân quyền (quản trị viên)
+
+- Tab **Tài khoản**: xem số tài khoản đang hoạt động, đã khóa, nhân viên chưa có tài khoản; lọc theo vai trò, trạng thái.
+- **Tạo tài khoản**: chọn nhân viên chưa có tài khoản (hoặc bấm tên ở mục "Nhân viên chưa có tài khoản"), đặt tên đăng nhập, mật khẩu (hoặc "Tạo mật khẩu ngẫu nhiên"), vai trò, quyền theo vai trò hoặc tùy chỉnh riêng. Số máy nhánh được cấp tự động.
+- Mỗi tài khoản có các thao tác: Sửa vai trò & quyền, **Đặt lại mật khẩu** (nên chọn "Yêu cầu đổi mật khẩu ở lần đăng nhập tiếp theo" và gửi mật khẩu tạm qua kênh an toàn), Khóa / Mở khóa, Xóa. Không tự khóa, xóa hay đổi quyền tài khoản đang đăng nhập.
+- Tab **Vai trò & quyền**: sửa mô tả từng vai trò; ở **Ma trận phân quyền** tick để cấp quyền cho vai trò, bấm **Lưu thay đổi** (hoặc Hoàn tác, Khôi phục mặc định). Quản trị viên luôn có toàn quyền.
+
+#### 17.11. Cài đặt
+
+- **Thông tin tài khoản**: đổi ảnh đại diện (kéo, phóng to để căn ảnh rồi Lưu ảnh), sửa số điện thoại và ngày sinh, đổi mật khẩu. Họ tên và chức vụ do người quản lý nhân sự cập nhật.
+- **Giao diện & ngôn ngữ**: sáng / tối, Tiếng Việt / English.
+- **Cài đặt cuộc gọi**: âm lượng cuộc gọi, âm lượng chuông, trạng thái kết nối softphone (Đã kết nối / Chưa kết nối).
+- **Thông báo**: bật / tắt âm thanh và popup khi có thông báo mới.
+- **Cài đặt hệ thống** (quản trị viên): logo trang; ảnh nền, ảnh bên cạnh, khẩu hiệu và các dòng giới thiệu của trang đăng nhập; chân trang (tên trường, đơn vị chủ quản, các cơ sở, mạng xã hội, điện thoại, email, website).
