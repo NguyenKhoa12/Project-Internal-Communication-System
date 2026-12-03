@@ -113,15 +113,6 @@ Build-time variables: `VITE_API_URL` (default `https://schoolapi.lan:4444/api`),
 
 ---
 
-### 7. Known limitations
-
-- Failed calls are recorded only for calls made with the in-browser softphone.
-- The API server runs on a team member's virtual machine and must be running for others to use the site.
-- The Jitsi `moderator` claim only takes effect with a token affiliation module on the Jitsi server.
-- The API can still run over plain HTTP when `SSL_CERT` is empty; before publishing it with Tailscale Funnel, enable HTTPS, review access rules in the Tailscale network and delete unused accounts.
-
----
-
 ## Tiếng Việt
 
 Hệ thống tổng đài nội bộ cho trường học, gồm trang web chạy trên trình duyệt, máy chủ API và tổng đài FreePBX. Nhân viên đăng nhập web để gọi điện bằng softphone WebRTC, xem lịch sử cuộc gọi và hộp thư thoại, nhắn tin, họp trực tuyến, xem thời khóa biểu và bảng phân công, gửi yêu cầu hỗ trợ và đọc bảng tin. Quản trị viên quản lý tài khoản, vai trò, khoa / phòng ban và cấu hình hệ thống.
@@ -659,12 +650,3 @@ Người ngoài nhóm mở được web khi API bật Tailscale Funnel, dùng đ
 | Sửa code server mà web không đổi | API chưa được chép lên máy chủ: làm lại mục 8.4 và kiểm tra bằng `grep` |
 | API ghi "Access denied for user 'schoolpbx'" | `DB_PASSWORD` trong `.env` không khớp mật khẩu user MySQL |
 | API dừng với "SIP_SECRET_KEY không khớp" | Đổi hoặc mất khóa: đặt lại khóa đúng, hoặc xóa secret đã mã hóa rồi chạy `npm run sync-freepbx-secrets` |
-
----
-
-### 17. Hạn chế
-
-- Cuộc gọi thất bại chỉ ghi được khi gọi bằng softphone trong web; gọi qua ứng dụng ngoài (MicroSIP) thì không ghi.
-- Máy chủ API chạy trên máy ảo của một thành viên, cần bật máy thì người khác mới dùng được.
-- Claim `moderator` trong token Jitsi chỉ có tác dụng khi máy Jitsi có mô-đun phân quyền theo token; mặc định mọi người có token là moderator, kể cả khách.
-- API vẫn chạy được bằng HTTP thường khi bỏ trống `SSL_CERT`; trước khi mở API ra Internet bằng Tailscale Funnel cần bật HTTPS, rà soát quyền truy cập trong mạng Tailscale và xóa các tài khoản không dùng.
