@@ -9,6 +9,8 @@ import {
   refreshFailedCalls,
 } from '@/services/callService';
 import { DEPARTMENT_GROUPS } from '@/services/departmentService';
+import { getSiteFooter } from '@/services/siteService';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { loadStaff, STAFF_CACHE_KEY, STAFF_UPDATED_EVENT } from '@/services/staffService';
 import MainLayout from '@/components/layout/MainLayout';
 import CallButton from '@/components/common/CallButton';
@@ -120,8 +122,76 @@ function downloadCsv(fileName, lines) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+const CSV_COLUMNS = 12;
+const CSV_LEFT = 0;
+const CSV_CENTER = 4;
+const CSV_RIGHT = 7;
+const CSV_RULE = '————————————';
+
+function csvLine(cells) {
+  const row = Array(CSV_COLUMNS).fill('');
+  Object.entries(cells).forEach(([col, text]) => {
+    if (text) row[col] = csvCell(text);
+  });
+  return row.join(',');
+}
+
+function officialDate(t, isoDate) {
+  const [y, m, d] = isoDate.split('-');
+  return t('calls.csv.dateLine', { d, m, y });
+}
+
+function csvRange(t, fromDate, toDate) {
+  if (fromDate && toDate) return t('calls.csv.range', { from: formatDate(fromDate), to: formatDate(toDate) });
+  if (fromDate) return t('calls.csv.rangeFrom', { from: formatDate(fromDate) });
+  if (toDate) return t('calls.csv.rangeTo', { to: formatDate(toDate) });
+  return t('calls.csv.rangeUntil', { date: formatDate(todayIso()) });
+}
+
+function csvHeading({ t, footer, filters }) {
+  const left = [footer.unit, footer.schoolName || t('brand.tagline')].filter(Boolean).map((s) => s.toUpperCase());
+  const right = [t('calls.csv.nation'), t('calls.csv.motto')];
+  const scope = [
+    filters.department !== 'all' && t('calls.csv.department', { name: getDepartmentName(filters.department) }),
+    filters.type !== 'all' && t('calls.csv.callType', { name: typeLabel(filters.type) }),
+    filters.query && t('calls.csv.keyword', { text: filters.query }),
+  ].filter(Boolean);
+  return [
+    ...right.map((text, i) => csvLine({ [CSV_LEFT]: left[i], [CSV_RIGHT]: text })),
+    csvLine({ [CSV_LEFT]: CSV_RULE, [CSV_RIGHT]: CSV_RULE }),
+    csvLine({ [CSV_RIGHT]: officialDate(t, todayIso()) }),
+    '',
+    csvLine({ [CSV_CENTER]: t('calls.csv.title') }),
+    csvLine({ [CSV_CENTER]: csvRange(t, filters.fromDate, filters.toDate) }),
+    ...scope.map((text) => csvLine({ [CSV_LEFT]: text })),
+    '',
+  ];
+}
+
+function csvClosing({ t, calls, signer }) {
+  const count = (type) => calls.filter((c) => c.type === type).length;
+  return [
+    '',
+    csvLine({
+      [CSV_LEFT]: t('calls.csv.total', {
+        count: calls.length,
+        answered: count('Đã trả lời'),
+        missed: count('Nhỡ'),
+        failed: count('Thất bại'),
+      }),
+    }),
+    '',
+    csvLine({ 1: t('calls.csv.preparer'), [CSV_RIGHT + 1]: t('calls.csv.head') }),
+    csvLine({ 1: t('calls.csv.sign'), [CSV_RIGHT + 1]: t('calls.csv.signSeal') }),
+    '',
+    '',
+    '',
+    csvLine({ 1: signer }),
+  ];
+}
+
 // Dòng CSV của danh sách cuộc gọi
-function buildCallCsv({ t, calls, staff }) {
+function buildCallCsv({ t, calls, staff, footer, filters, signer }) {
   const person = (number) => staff.find((p) => p.extension === String(number ?? '')) || null;
   const header = [
     t('calls.csv.no'),
@@ -155,7 +225,7 @@ function buildCallCsv({ t, calls, staff }) {
       csvCell(c.reason ? failedReasonText(t, c.reason) : ''),
     ].join(',');
   });
-  return [header.join(','), ...rows];
+  return [...csvHeading({ t, footer, filters }), header.join(','), ...rows, ...csvClosing({ t, calls, signer })];
 }
 
 function CallsPage() {
@@ -173,6 +243,7 @@ function CallsPage() {
   const [localFailed, setLocalFailed] = useState(loadFailedCalls);
   const departments = useDepartments();
   const staff = useSyncExternalStore(subscribeStaff, loadStaff);
+  const user = useCurrentUser();
 
   useEffect(() => {
     const refresh = () => setLocalFailed(loadFailedCalls());
@@ -245,7 +316,17 @@ function CallsPage() {
 
   // Xuất bảng ra file CSV
   const exportCsv = () => {
-    downloadCsv(`${t('calls.csvFileName')}-${todayIso()}.csv`, buildCallCsv({ t, calls: filteredCalls, staff }));
+    downloadCsv(
+      `${t('calls.csvFileName')}-${todayIso()}.csv`,
+      buildCallCsv({
+        t,
+        calls: filteredCalls,
+        staff,
+        footer: getSiteFooter(),
+        filters: { fromDate, toDate, type, department, query },
+        signer: user.name,
+      })
+    );
   };
 
   return (
